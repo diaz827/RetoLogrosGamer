@@ -1,3 +1,5 @@
+import static java.lang.Math.max;
+
 class RetoLogrosGamer_Enunciado {
 
 
@@ -217,14 +219,95 @@ class RetoLogrosGamer_Enunciado {
 
 
         // ======= TU CÓDIGO AQUÍ =======
-        String fortnite = "Fortnite";
-        int kills =
 
+        String juego = "Fortnite";
 
+        // 1)
+        int kills = 10;
+        int muertes = 2;
+        int asistencias = 5;
+        int tiempoMin = 30;
+        int objetivos = 3;
+        boolean desconexion = true; // si el jugador se desconectó en mitad
+        int danhoHecho = 50000;
+        int danhoRecibido = 30000;
+        int oro = 3000;
+        int KDA = (kills + asistencias) / max(1, muertes);
+        boolean tuvoRQ = desconexion && (tiempoMin < 5);
 
+        // 2)
+        if (tuvoRQ) {
+            System.out.println("\nLogro NEGATIVO: Rage Quit ");
+        } else if (KDA >= 5 && (tuvoRQ == false)) {  // (tuvoRQ == false) es lo mismo que !tuvoRQ
+            System.out.println ("Jugador PRO");
+        } else if (KDA >= 3) {
+        System.out.println ("Jugador BUENO");
+        } else if (KDA >= 1) {
+          System.out.println ("Jugador NORMAL");
+        } else if (KDA < 1) {
+        System.out.println ("Jugador NOOB");
+        }
 
+        if (kills >= 10) {
+            System.out.println ("Logro: Cazador experto 🏹");
+        } else if (muertes == 0 && kills >= 5) {
+            System.out.println("Logro: Intocable 👑");
+        }  else if (tiempoMin > 60) {
+            System.out.println("Logro: Maratón gamer ⏱️");
+        } else if (danhoHecho > danhoHecho*2) {
+            System.out.println("Logro: Dominio total 💥");
+        } else if (objetivos >= 3) {
+            System.out.println("Logro: Objetivos de mapa 🎯");
+        }
 
+        // 3)
+        if (juego == "Fornite"); {
+            if (kills >= 15 && muertes <= 2) {
+                System.out.println ("Victoria agresiva (Fortnite) 🔫");
+            }
+            if (oro >=  2000) {
+                System.out.println("Ahorrista de V-Bucks (Fortnite) 💰");
+            }
+        } else if (juego == "LOL"); {
+            if (objetivos >= 2 && asistencias >= 10) {
+                System.out.println("Shotcaller (LoL) 🗣️");
+            }
+            if (danhoHecho >= 30000 && muertes <= 3) {
+                System.out.println("Carry principal (LoL) 🛡️");
+            }
+        } else if (juego == "Minecraft") { }
     }
-
 }
+        3) REGLAS ESPECÍFICAS POR JUEGO (selecciona por valor de 'juego'):
 
+//    - Fortnite:
+
+//        si kills >= 15 && muertes <= 2 → "Victoria agresiva (Fortnite) 🔫"
+
+//        si oro >= 2000                 → "Ahorrista de V-Bucks (Fortnite) 💰"
+
+//
+
+//    - LoL:
+
+//        si objetivos >= 2 && asistencias >= 10 → "Shotcaller (LoL) 🗣️"
+
+//        si dañoHecho >= 30000 && muertes <= 3  → "Carry principal (LoL) 🛡️"
+
+//
+
+//    - Minecraft:
+
+//        si tiempoMin >= 45 && dañoRecibido == 0 → "Superviviente pacífico (MC) 🌿"
+
+//        si objetivos >= 5                        → "Constructor incansable (MC) 🧱"
+
+//
+
+//    - Pokemon:
+
+//        si kills >= 6 && dañoRecibido <= 1000 → "Entrenador maestro (PKMN) 🧢"
+
+//        si asistencias >= 3                   → "Apoyo del equipo (PKMN) 🤝"
+
+//
