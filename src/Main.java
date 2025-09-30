@@ -231,76 +231,91 @@ class RetoLogrosGamer_Enunciado {
         boolean tuvoRQ = desconexion && (tiempoMin < 5);
         boolean partidaInvalida = (muertes == 0 && kills == 0 && asistencias == 0 && tiempoMin < 2);
         boolean AFK = partidaInvalida;
+        int score = 0;
 
-        // 2)
-        if (tuvoRQ) {
-            System.out.println("\nLogro NEGATIVO: Rage Quit ");
-        } else if (KDA >= 5 && (tuvoRQ == false)) {  // (tuvoRQ == false) es lo mismo que !tuvoRQ
-            System.out.println("Jugador PRO");
-        } else if (KDA >= 3) {
-            System.out.println("Jugador BUENO");
-        } else if (KDA >= 1) {
-            System.out.println("Jugador NORMAL");
-        } else if (KDA < 1) {
-            System.out.println("Jugador NOOB");
+
+        if (AFK) {
+            // imprimo mensaje de AFK
+            System.out.println("Partida inválida: AFK");
+        } else {
+            // 2)
+            if (tuvoRQ) {
+                System.out.println("\nLogro NEGATIVO: Rage Quit ");
+            } else if (KDA >= 5 && (tuvoRQ == false)) {  // (tuvoRQ == false) es lo mismo que !tuvoRQ
+                System.out.println("Jugador PRO");
+                score += 20;
+            } else if (KDA >= 3) {
+                System.out.println("Jugador BUENO");
+                score += 10;
+            } else if (KDA >= 1) {
+                System.out.println("Jugador NORMAL");
+                score += 10;
+            } else if (KDA < 1) {
+                System.out.println("Jugador NOOB");
+                score += 10;
+            }
+
+            if (kills >= 10 && !AFK) {
+                System.out.println("Logro: Cazador experto 🏹");
+                score += 10;
+            } else if (muertes == 0 && kills >= 5 && !AFK) {
+                System.out.println("Logro: Intocable 👑");
+                score += 10;
+            } else if (tiempoMin > 60 && !AFK) {
+                System.out.println("Logro: Maratón gamer ⏱️");
+                score += 10;
+            } else if (danhoHecho > danhoHecho * 2 && !AFK) {
+                System.out.println("Logro: Dominio total 💥");
+                score += 10;
+            } else if (objetivos >= 3 && !AFK) {
+                System.out.println("Logro: Objetivos de mapa 🎯");
+                score += 10;
+            }
+
+            // 3)
+            if (juego == "Fornite") {
+                if (kills >= 15 && muertes <= 2) {
+                    System.out.println("Victoria agresiva (Fortnite) 🔫");
+                }
+                if (oro >= 2000) {
+                    System.out.println("Ahorrista de V-Bucks (Fortnite) 💰");
+                }
+            } else if (juego == "LOL") {
+                if (objetivos >= 2 && asistencias >= 10) {
+                    System.out.println("Shotcaller (LoL) 🗣️");
+                }
+                if (danhoHecho >= 30000 && muertes <= 3) {
+                    System.out.println("Carry principal (LoL) 🛡️");
+                }
+            } else if (juego == "Minecraft") {
+                if (tiempoMin >= 45 && danhoRecibido == 0) {
+                    System.out.println("Superviviente pacífico (MC) 🌿");
+                }
+                if (objetivos >= 5) {
+                    System.out.println("Constructor incansable (MC) 🧱");
+                }
+            } else if (juego == "Pokemon") {
+                if (kills >= 6 && danhoRecibido <= 1000) {
+                    System.out.println("Entrenador maestro (PKMN) 🧢");
+                }
+                if (asistencias >= 3) {
+                    System.out.println("Apoyo del equipo (PKMN) 🤝");
+                }
+            }
+
+            if (score >= 40 && !tuvoRQ) {
+                System.out.println("MVP de la jornada \uD83C\uDFC6\");
+            }
+            if (danhoRecibido >= 0 && tiempoMin >= 30) {
+                System.out.println("Perfect Defense 🧱");
+            }
+            if ((juego == "LoL" || juego == "Fortnite") && (kills + asistencias) >= 25){
+                System.out.println("Impacto masivo \uD83C\uDF2A\uFE0F");
+            }
+
         }
 
-        if (kills >= 10 && !AFK) {
-            System.out.println("Logro: Cazador experto 🏹");
-        } else if (muertes == 0 && kills >= 5) {
-            System.out.println("Logro: Intocable 👑");
-        } else if (tiempoMin > 60 && !AFK) {
-            System.out.println("Logro: Maratón gamer ⏱️");
-        } else if (danhoHecho > danhoHecho * 2 && !AFK) {
-            System.out.println("Logro: Dominio total 💥");
-        } else if (objetivos >= 3  && !AFK) {
-            System.out.println("Logro: Objetivos de mapa 🎯");
-        }
 
-        // 3)
-        if (juego == "Fornite") {
-            if (kills >= 15 && muertes <= 2) {
-                System.out.println("Victoria agresiva (Fortnite) 🔫");
-            }
-            if (oro >= 2000) {
-                System.out.println("Ahorrista de V-Bucks (Fortnite) 💰");
-            }
-        } else if (juego == "LOL") {
-            if (objetivos >= 2 && asistencias >= 10) {
-                System.out.println("Shotcaller (LoL) 🗣️");
-            }
-            if (danhoHecho >= 30000 && muertes <= 3) {
-                System.out.println("Carry principal (LoL) 🛡️");
-            }
-        } else if (juego == "Minecraft") {
-            if (tiempoMin >= 45 && danhoRecibido == 0) {
-                System.out.println("Superviviente pacífico (MC) 🌿");
-            }
-            if (objetivos >= 5) {
-                System.out.println("Constructor incansable (MC) 🧱");
-            }
-        } else if (juego == "Pokemon") {
-            if (kills >= 6 && danhoRecibido <= 1000) {
-                System.out.println("Entrenador maestro (PKMN) 🧢");
-            }
-            if (asistencias >= 3 ) {
-                System.out.println("Apoyo del equipo (PKMN) 🤝");
-            }
-        }
-
-        //4
-        if (partidaInvalida = true) {
-            System.out.println("Partida invalida");
-        }
-        if (AFK == true) {
-
-        }
     }
 }
-       //4) PRIORIDADES Y EXCLUSIONES (orden y anidación de if):
 
-//    - Si se activa "Rage Quit 😠", NO mostrar "Jugador PRO".
-
-//    - Si muertes == 0 && kills == 0 && asistencias == 0 && tiempoMin < 2:
-
-//        imprimir "Partida inválida: AFK" y NO mostrar más logros.
